@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ten widely used public cancer-segmentation datasets with official access links, formats, licenses, and teaching notes.">
+  <title>Dataset Atlas, Pixels to Patients</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="catalog-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Pixels <b>to</b> Patients</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html#lab">Failure lab</a>
+      <a href="index.html#workflow">Workflow</a>
+      <a href="datasets.html" aria-current="page">Datasets</a>
+      <a href="papers.html">Frontier papers</a>
+      <a href="slides.pdf" target="_blank">Slides</a>
+      <a class="nav-cta" href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge#readme">Repository guide</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="catalog-hero">
+      <p class="eyebrow">CANCER SEGMENTATION DATASET ATLAS</p>
+      <h1>Choose a dataset<br>for the <em>question.</em></h1>
+      <div class="catalog-intro">
+        <p>“Cancer segmentation” is not one task. A liver metastasis on portal-venous CT, enhancing brain tumor on multiparametric MRI, FDG-avid lesion on PET/CT, and nucleus on H&amp;E pathology differ in scale, signal, annotation, and clinical meaning.</p>
+        <p>These ten widely used benchmarks form a practical starting set, not an objective ranking. Links point to official challenge or archive pages. Review current terms before downloading; public access does not mean unrestricted reuse.</p>
+      </div>
+    </section>
+
+    <section class="choice-guide" aria-labelledby="choice-title">
+      <div><p class="eyebrow">BEFORE DOWNLOAD</p><h2 id="choice-title">Four questions save<br>weeks of wrong work.</h2></div>
+      <ol>
+        <li><b>What is one case?</b><span>Patient, scan, slide, or crop? Split at highest independent unit.</span></li>
+        <li><b>What is one object?</b><span>Whole tumor, subregion, metastasis, primary lesion, node, or nucleus?</span></li>
+        <li><b>Which errors matter?</b><span>Missed lesions, boundary distance, burden, false alarms, or cell counts?</span></li>
+        <li><b>Can you use it?</b><span>Check registration, agreement, license, citation, size, and storage before coding.</span></li>
+      </ol>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading"><p class="eyebrow">CURATED 10</p><h2 id="catalog-title">One-page field guide.</h2><p>Sizes and availability can change. Official access pages remain source of truth.</p></div>
+      <div class="dataset-grid">
+        <article class="dataset-card">
+          <div class="dataset-number">01</div><div class="dataset-tags"><span>CT</span><span>3D semantic</span></div>
+          <h3>Medical Segmentation Decathlon</h3><p class="dataset-target">Liver tumors, lung tumors, colon cancer, and seven additional medical segmentation tasks.</p>
+          <dl><div><dt>Why learn it</dt><dd>Standard NIfTI layout; strong first 3D benchmark; Task03 exposes severe liver/tumor imbalance.</dd></div><div><dt>Access</dt><dd>Open project downloads</dd></div><div><dt>License</dt><dd>CC BY-SA 4.0</dd></div></dl>
+          <a href="https://medicaldecathlon.com/" target="_blank" rel="noreferrer">Official download page ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">02</div><div class="dataset-tags"><span>CT</span><span>3D multi-class</span></div>
+          <h3>KiTS23</h3><p class="dataset-target">Kidneys, renal tumors, and renal cysts in contrast-enhanced CT.</p>
+          <dl><div><dt>Why learn it</dt><dd>Multi-institution cohort, multiple contrast phases, small tumors, and nested anatomy.</dd></div><div><dt>Access</dt><dd>CLI download from official repository</dd></div><div><dt>License</dt><dd>CC BY-NC-SA 4.0</dd></div></dl>
+          <a href="https://github.com/neheller/kits23" target="_blank" rel="noreferrer">Download instructions ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">03</div><div class="dataset-tags"><span>MRI</span><span>multi-modal</span></div>
+          <h3>BraTS 2023</h3><p class="dataset-target">Adult glioma and related brain-tumor tasks using T1, post-contrast T1, T2, and FLAIR.</p>
+          <dl><div><dt>Why learn it</dt><dd>Teaches modality alignment, nested tumor subregions, missing modalities, and case-level evaluation.</dd></div><div><dt>Access</dt><dd>Synapse account and terms acceptance</dd></div><div><dt>Format</dt><dd>NIfTI</dd></div></dl>
+          <a href="https://www.synapse.org/Synapse:syn51514105" target="_blank" rel="noreferrer">Request/download data ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">04</div><div class="dataset-tags"><span>CT</span><span>3D semantic</span></div>
+          <h3>LiTS</h3><p class="dataset-target">Liver and primary or secondary liver tumors from seven institutions.</p>
+          <dl><div><dt>Why learn it</dt><dd>Large variation in tumor size, contrast, lesion count, and acquisition source.</dd></div><div><dt>Access</dt><dd>Archived challenge registration/download</dd></div><div><dt>License</dt><dd>CC BY-NC-SA</dd></div></dl>
+          <a href="https://competitions.codalab.org/competitions/17094" target="_blank" rel="noreferrer">Challenge data page ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">05</div><div class="dataset-tags"><span>PET/CT</span><span>multi-modal</span></div>
+          <h3>HECKTOR 2022</h3><p class="dataset-target">Primary head-and-neck gross tumor volumes and involved lymph nodes.</p>
+          <dl><div><dt>Why learn it</dt><dd>Shows cross-modality registration, multi-center shift, nodal disease, and SUV preprocessing.</dd></div><div><dt>Access</dt><dd>Approval required; legacy access may be paused</dd></div><div><dt>Format</dt><dd>NIfTI</dd></div></dl>
+          <a href="https://hecktor.grand-challenge.org/Data/" target="_blank" rel="noreferrer">Check current access ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">06</div><div class="dataset-tags"><span>whole-body PET/CT</span><span>lesions</span></div>
+          <h3>autoPET</h3><p class="dataset-target">Metabolically active tumor lesions on whole-body FDG-PET/CT.</p>
+          <dl><div><dt>Why learn it</dt><dd>Multiple lesions per patient, physiologic uptake, huge field of view, and high false-positive cost.</dd></div><div><dt>Access</dt><dd>Public through TCIA</dd></div><div><dt>Format</dt><dd>DICOM with annotations</dd></div></dl>
+          <a href="https://doi.org/10.7937/gkr0-xv29" target="_blank" rel="noreferrer">TCIA dataset download ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">07</div><div class="dataset-tags"><span>dermoscopy</span><span>2D binary</span></div>
+          <h3>ISIC 2018 Task 1</h3><p class="dataset-target">Primary skin-lesion boundary segmentation in dermoscopic photographs.</p>
+          <dl><div><dt>Why learn it</dt><dd>Fast 2D entry point with acquisition artifacts, fuzzy boundaries, and varied lesion appearance.</dd></div><div><dt>Access</dt><dd>Direct image and mask archives</dd></div><div><dt>License</dt><dd>Listed per challenge set</dd></div></dl>
+          <a href="https://challenge.isic-archive.com/data/" target="_blank" rel="noreferrer">Official downloads ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">08</div><div class="dataset-tags"><span>H&amp;E pathology</span><span>instances</span></div>
+          <h3>MoNuSeg 2018</h3><p class="dataset-target">Nuclear boundaries across tumor tissue from multiple organs and hospitals.</p>
+          <dl><div><dt>Why learn it</dt><dd>Introduces instance separation, stain variation, dense objects, and object-level metrics.</dd></div><div><dt>Access</dt><dd>Direct training and testing archives</dd></div><div><dt>License</dt><dd>CC BY-NC-SA 4.0</dd></div></dl>
+          <a href="https://monuseg.grand-challenge.org/Data/" target="_blank" rel="noreferrer">Official downloads ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">09</div><div class="dataset-tags"><span>whole-slide pathology</span><span>metastasis</span></div>
+          <h3>CAMELYON16</h3><p class="dataset-target">Breast-cancer metastases in sentinel lymph-node whole-slide images.</p>
+          <dl><div><dt>Why learn it</dt><dd>Forces multi-resolution reading, patch sampling, slide-level reconstruction, and tiny-lesion detection.</dd></div><div><dt>Access</dt><dd>Large WSI download with XML contours</dd></div><div><dt>Scale</dt><dd>Hundreds of gigabytes</dd></div></dl>
+          <a href="https://camelyon16.grand-challenge.org/Data/" target="_blank" rel="noreferrer">Official data page ↗</a>
+        </article>
+        <article class="dataset-card">
+          <div class="dataset-number">10</div><div class="dataset-tags"><span>CT</span><span>DICOM SEG</span></div>
+          <h3>NSCLC-Radiomics</h3><p class="dataset-target">Primary gross tumor volumes from 422 non-small-cell lung-cancer cases.</p>
+          <dl><div><dt>Why learn it</dt><dd>Connects image segmentation with DICOM SEG/RTSTRUCT, radiotherapy contours, and clinical metadata.</dd></div><div><dt>Access</dt><dd>TCIA Data Retriever</dd></div><div><dt>License</dt><dd>CC BY-NC 3.0</dd></div></dl>
+          <a href="https://www.cancerimagingarchive.net/collection/nsclc-radiomics/" target="_blank" rel="noreferrer">TCIA download page ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="dataset-warning">
+      <div><p class="eyebrow">DO NOT MIX BLINDLY</p><h2>A bigger pool can make a worse experiment.</h2></div>
+      <p>Datasets can overlap, reuse challenge cases, encode different tumor definitions, or provide contours made for different clinical purposes. Before combining them, compare patient provenance, label ontology, acquisition phase, annotation protocol, license, and known duplicate mappings. Keep source-specific test sets untouched.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Pixels <b>to</b> Patients</span></div>
+    <p class="author-credit"><b>Erfan Nourbakhsh</b><span>University of Texas at San Antonio</span></p>
+    <p>Links verified 23 August 2026 · Terms may change · <a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/data/README.md">Data notes</a></p>
+    <p><a href="index.html">Back to tutorial</a></p>
+  </footer>
+</body>
+</html>

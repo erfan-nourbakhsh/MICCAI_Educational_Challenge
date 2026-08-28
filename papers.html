@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A guided comparison of VoxTell, MedSAM2, and R2Seg for modern medical image segmentation.">
+  <title>Frontier Papers, Pixels to Patients</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Pixels <b>to</b> Patients</span></a>
+    <nav aria-label="Primary navigation"><a href="index.html#lab">Failure lab</a><a href="datasets.html">Datasets</a><a href="papers.html" aria-current="page">Frontier papers</a><a href="slides.pdf" target="_blank">Slides</a><a class="nav-cta" href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge">GitHub ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="catalog-hero paper-catalog-hero">
+      <p class="eyebrow">FRONTIER METHODS · GUIDED READING</p>
+      <h1>Three ways to make segmentation <em>more adaptable.</em></h1>
+      <div class="catalog-intro"><p>These papers solve different bottlenecks. VoxTell asks what free text can specify. MedSAM2 asks how one prompt can travel through a volume or video. R²-Seg asks how to reject implausible tumor masks when the test distribution changes.</p><p>This is a curated learning set, not a leaderboard. Read the methods side by side, then choose the one whose assumptions match your clinical task.</p></div>
+    </section>
+
+    <section class="method-map" aria-labelledby="method-map-title">
+      <div><p class="eyebrow">THE FAST MAP</p><h2 id="method-map-title">Prompt. Propagate. Reject.</h2></div>
+      <div class="method-flow" aria-label="Three method comparison">
+        <article><span>01</span><b>VoxTell</b><p>Free-text prompt + 3D volume</p><strong>→ semantic flexibility</strong></article>
+        <article><span>02</span><b>MedSAM2</b><p>Box prompt + ordered slices or frames</p><strong>→ efficient propagation</strong></article>
+        <article><span>03</span><b>R²-Seg</b><p>Anatomical plan + candidate masks</p><strong>→ OOD false-positive control</strong></article>
+      </div>
+    </section>
+
+    <section class="frontier-list" aria-label="Detailed paper guides">
+      <article class="frontier-card">
+        <div class="frontier-number">01</div>
+        <div><p class="eyebrow">TEXT-PROMPTED · 3D</p><h2>VoxTell</h2><p>A free-form phrase such as “lesion in the right lung” is not treated as a late class label. Text guidance is injected repeatedly while the decoder rebuilds spatial detail.</p><ul><li>UNet-style volumetric encoder</li><li>Pretrained text encoder and prompt decoder</li><li>Multi-scale vision–language fusion</li><li>Deep supervision at decoder stages</li></ul><a class="button primary" href="papers/voxtell.html">Open the VoxTell guide</a></div>
+        <img src="assets/papers/voxtell-architecture.png" alt="VoxTell architecture showing image and text encoders with multistage decoder fusion">
+      </article>
+      <article class="frontier-card">
+        <div class="frontier-number">02</div>
+        <div><p class="eyebrow">PROMPTABLE · 3D + VIDEO</p><h2>MedSAM2</h2><p>Instead of prompting every slice, MedSAM2 stores information from prior predictions. Memory attention lets a box on a middle slice guide bidirectional propagation through a volume.</p><ul><li>Hiera image encoder and feature pyramid</li><li>Point, box, and mask prompt embeddings</li><li>Streaming memory across slices or frames</li><li>Lightweight SAM2.1-Tiny fine-tuning</li></ul><a class="button primary" href="papers/medsam2.html">Open the MedSAM2 guide</a></div>
+        <img src="assets/papers/medsam2-architecture.png" alt="MedSAM2 dataset and architecture overview">
+      </article>
+      <article class="frontier-card">
+        <div class="frontier-number">03</div>
+        <div><p class="eyebrow">TRAINING-FREE · OOD</p><h2>R²-Seg</h2><p>R²-Seg first reasons about nearby anatomy to build several regions of interest. It then treats tumor candidates as statistical hypotheses and rejects those that do not differ enough from normal tissue.</p><ul><li>Anatomical anchor planning</li><li>Multi-scale ROI ensemble</li><li>MMD permutation tests</li><li>Benjamini–Hochberg FDR control</li></ul><a class="button primary" href="papers/r2seg.html">Open the R²-Seg guide</a></div>
+        <img src="assets/papers/r2seg-architecture.png" alt="R squared Seg reason and reject architecture">
+      </article>
+    </section>
+
+    <section class="comparison-section">
+      <p class="eyebrow">DO NOT MIX THE CLAIMS</p><h2>They improve different parts of the system.</h2>
+      <div class="comparison-table-wrap"><table><thead><tr><th>Question</th><th>VoxTell</th><th>MedSAM2</th><th>R²-Seg</th></tr></thead><tbody>
+        <tr><th>Primary input</th><td>3D image + free text</td><td>Slice/frame sequence + spatial prompt</td><td>Image + tumor concept/site</td></tr>
+        <tr><th>Main mechanism</th><td>Repeated text–image fusion</td><td>Streaming memory attention</td><td>Anatomical ROIs + statistical rejection</td></tr>
+        <tr><th>Requires task training?</th><td>Yes, large-scale pretraining</td><td>Yes, full-model fine-tuning</td><td>No parameter updates at deployment</td></tr>
+        <tr><th>Best learning question</th><td>Can language describe an unseen target?</td><td>Can one prompt propagate consistently?</td><td>Can false positives be controlled under shift?</td></tr>
+        <tr><th>Key risk</th><td>Prompt ambiguity and vocabulary shift</td><td>Error propagation through memory</td><td>Anchor/planner or statistical-test mismatch</td></tr>
+      </tbody></table></div>
+    </section>
+  </main>
+  <footer><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Pixels <b>to</b> Patients</span></div><p class="author-credit"><b>Erfan Nourbakhsh</b><span>University of Texas at San Antonio</span></p><p>Educational synthesis · Verify details in each paper</p><p><a href="index.html">Back to tutorial</a></p></footer>
+</body>
+</html>

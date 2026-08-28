@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive, paper-grounded tutorial on evaluating cancer segmentation beyond a single Dice score.">
+  <title>Pixels to Patients, Cancer Segmentation Failure Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Pixels to Patients home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Pixels <b>to</b> Patients</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#lab">Failure lab</a>
+      <a href="#workflow">Workflow</a>
+      <a href="datasets.html">Datasets</a>
+      <a href="papers.html">Frontier papers</a>
+      <a href="slides.pdf" target="_blank">Slides</a>
+      <a class="nav-cta" href="#notebooks">Get notebooks</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">MICCAI Educational Challenge 2026</p>
+        <h1>A good Dice score can still <em>miss the cancer.</em></h1>
+        <p class="lede">Learn cancer segmentation by breaking predictions on purpose. Change boundaries, lose a satellite lesion, add a false alarm, then watch five metrics disagree.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#lab">Open failure lab <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#workflow">See 20-minute path</a>
+          <a class="button secondary" href="slides.pdf" target="_blank" rel="noreferrer">View slides ↗</a>
+        </div>
+        <div class="submission-identity">
+          <a href="https://conferences.miccai.org/2026/" target="_blank" rel="noreferrer" aria-label="MICCAI 2026 conference website"><img src="assets/miccai2026-logo.png" alt="MICCAI 2026 conference logo"></a>
+          <div><span>CREATED BY</span><strong>Erfan Nourbakhsh</strong><small>University of Texas at San Antonio</small></div>
+        </div>
+        <ul class="hero-facts" aria-label="Tutorial facts">
+          <li><strong>01</strong><span>Interactive<br>case</span></li>
+          <li><strong>05</strong><span>Complementary<br>metrics</span></li>
+          <li><strong>04</strong><span>Failure<br>experiments</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="scan-card scan-back"><span>REFERENCE</span></div>
+        <div class="scan-card scan-front">
+          <span>AXIAL CT · 2.5 mm</span>
+          <div class="scan-art"><div class="organ"></div><div class="lesion"></div><div class="contour"></div></div>
+          <p><i></i> prediction <b>case 042</b></p>
+        </div>
+        <p class="margin-note">A segmentation is not a score.<br>It is a clinical hypothesis.</p>
+      </div>
+    </section>
+
+    <section class="dataset-teaser">
+      <div>
+        <p class="eyebrow">DATASET ATLAS</p>
+        <h2>Ten benchmarks.<br>Not ten copies<br>of the same problem.</h2>
+      </div>
+      <div>
+        <p>CT, MRI, PET/CT, dermoscopy, and pathology each change what “foreground” means. Compare targets, formats, access rules, licenses, and failure modes before choosing data.</p>
+        <a class="button secondary" href="datasets.html">Explore 10 datasets</a>
+      </div>
+    </section>
+
+    <section class="problem-strip" aria-label="Core lesson">
+      <p>Same model.</p><p>Same scan.</p><p>Different failure.</p>
+      <strong>Different patient risk.</strong>
+    </section>
+
+    <section class="lab-section" id="lab">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 · FAILURE LAB</p><h2>Break the mask.<br>Read the consequence.</h2></div>
+        <p>Each preset changes one clinically relevant property. Compare red ground truth with mint prediction. Metrics update from actual mask pixels, no canned numbers.</p>
+      </div>
+
+      <div class="lab-shell">
+        <div class="viewer-panel">
+          <div class="viewer-topbar">
+            <span>SIMULATED PORTAL-VENOUS CT</span>
+            <div class="legend"><span><i class="truth-dot"></i> Ground truth</span><span><i class="pred-dot"></i> Prediction</span></div>
+          </div>
+          <canvas id="scan-canvas" width="576" height="576" aria-label="Synthetic axial CT slice with tumor reference and predicted masks"></canvas>
+          <p class="simulation-note">Educational simulation. Not a real patient image or diagnostic tool.</p>
+        </div>
+
+        <div class="control-panel">
+          <fieldset>
+            <legend>Choose failure</legend>
+            <div class="preset-grid" id="preset-grid">
+              <button class="preset active" data-preset="clean"><span>00</span>Near match<small>baseline</small></button>
+              <button class="preset" data-preset="boundary"><span>01</span>Boundary drift<small>under-segment</small></button>
+              <button class="preset" data-preset="missed"><span>02</span>Missed lesion<small>object failure</small></button>
+              <button class="preset" data-preset="false"><span>03</span>False alarm<small>extra object</small></button>
+            </div>
+          </fieldset>
+          <div class="sliders">
+            <label for="shift">Localization shift <output id="shift-output">1 px</output></label>
+            <input id="shift" type="range" min="0" max="8" value="1">
+            <label for="boundary">Boundary bias <output id="boundary-output">0 px</output></label>
+            <input id="boundary" type="range" min="-5" max="5" value="0">
+          </div>
+          <article class="clinical-readout" aria-live="polite">
+            <p>CLINICAL READING</p>
+            <h3 id="clinical-title">Usable overlap, small localization error</h3>
+            <p id="clinical-copy">Global overlap is strong and both lesions are found. Boundary distance still reveals a small contour offset.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <article><p>Dice ↑</p><strong id="metric-dice">—</strong><small>voxel overlap</small></article>
+        <article><p>IoU ↑</p><strong id="metric-iou">—</strong><small>stricter overlap</small></article>
+        <article><p>Lesion recall ↑</p><strong id="metric-recall">—</strong><small>objects found</small></article>
+        <article><p>False-positive px ↓</p><strong id="metric-fp">—</strong><small>unsupported mask</small></article>
+        <article class="metric-accent"><p>HD95 ↓</p><strong id="metric-hd">—</strong><small>boundary distance</small></article>
+      </div>
+      <p class="metric-footnote"><b>Why five?</b> Overlap, detection, and boundary quality answer different questions. Metrics Reloaded recommends a problem-aware set, not a default single number.</p>
+    </section>
+
+    <section class="workflow-section" id="workflow">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">02 · END-TO-END</p><h2>From NIfTI volume<br>to defensible claim.</h2></div>
+        <p>Follow one reproducible path. Expand each checkpoint for decisions papers often compress into one sentence.</p>
+      </div>
+      <div class="workflow">
+        <ol class="step-list" id="step-list">
+          <li><button class="step active" data-step="0"><span>01</span><b>Fingerprint data</b><small>spacing, labels, prevalence</small></button></li>
+          <li><button class="step" data-step="1"><span>02</span><b>Split by patient</b><small>before crops or slices</small></button></li>
+          <li><button class="step" data-step="2"><span>03</span><b>Build baseline</b><small>U-Net, then nnU-Net</small></button></li>
+          <li><button class="step" data-step="3"><span>04</span><b>Stress test</b><small>size, site, empty cases</small></button></li>
+          <li><button class="step" data-step="4"><span>05</span><b>Report failures</b><small>cases beside averages</small></button></li>
+        </ol>
+        <article class="step-detail" id="step-detail">
+          <p class="step-kicker">CHECKPOINT 01</p>
+          <h3>Measure before modeling.</h3>
+          <p>Read voxel spacing, orientation, intensity range, class volumes, lesion count, and empty-mask frequency. These properties determine patch size, resampling, loss behavior, and meaningful metrics.</p>
+          <pre><code>fingerprint = {
+    "spacing_mm": image.header.get_zooms(),
+    "tumor_fraction": mask.mean(),
+    "lesions": connected_components(mask)
+}</code></pre>
+          <div class="decision"><b>Stop and inspect if</b><span>label values differ across cases, orientation is mixed, or tiny lesions disappear after resampling.</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="paper-section" id="papers">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">03 · PAPER TRAIL</p><h2>Foundations meet<br>the frontier.</h2></div>
+        <p>Start with four foundations, then unpack three recent systems for language prompting, memory-guided propagation, and training-free OOD rejection.</p>
+      </div>
+      <a class="button secondary section-link" href="papers.html">Study three frontier methods →</a>
+      <div class="paper-grid">
+        <a href="https://arxiv.org/abs/1505.04597" target="_blank" rel="noreferrer"><span>ARCHITECTURE · 2015</span><h3>U-Net</h3><p>Contracting path captures context; symmetric expanding path restores localization.</p><b>Ronneberger et al. ↗</b></a>
+        <a href="https://doi.org/10.1038/s41592-020-01008-z" target="_blank" rel="noreferrer"><span>BASELINE · 2021</span><h3>nnU-Net</h3><p>Dataset fingerprint configures preprocessing, architecture, training, and post-processing.</p><b>Isensee et al. ↗</b></a>
+        <a href="https://doi.org/10.1038/s41467-022-30695-9" target="_blank" rel="noreferrer"><span>DATA · 2022</span><h3>MSD</h3><p>Task03 exposes liver/tumor imbalance on public 3D CT with a reusable benchmark.</p><b>Antonelli et al. ↗</b></a>
+        <a href="https://doi.org/10.1038/s41592-023-02151-z" target="_blank" rel="noreferrer"><span>EVALUATION · 2024</span><h3>Metrics Reloaded</h3><p>Clinical problem fingerprint should drive complementary metric selection.</p><b>Maier-Hein et al. ↗</b></a>
+      </div>
+    </section>
+
+    <section class="quiz-section">
+      <div>
+        <p class="eyebrow">04 · ONE-MINUTE CHECK</p>
+        <h2>Which model would<br>you send to review?</h2>
+      </div>
+      <div class="quiz-card" id="quiz-card">
+        <p>Model A: Dice 0.86, lesion recall 0.58.<br>Model B: Dice 0.82, lesion recall 0.91.</p>
+        <div><button data-answer="a">Model A</button><button data-answer="b">Model B</button><button data-answer="c">Need clinical context</button></div>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite">Choose one answer.</p>
+      </div>
+    </section>
+
+    <section class="notebook-section" id="notebooks">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">05 · RUNNABLE COURSE</p><h2>Six notebooks.<br>One continuous path.</h2></div>
+        <p>Start with data meaning, finish with a report. Each notebook runs independently, uses inspectable code, and ends with a decision checkpoint.</p>
+      </div>
+      <div class="notebook-grid">
+        <article><span>00</span><h3>Images, labels &amp; splits</h3><p>Physical geometry, label audits, fingerprints, and patient-level split guards.</p><div class="card-actions"><a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/00_images_labels_and_splits.ipynb">GitHub</a><a href="https://colab.research.google.com/github/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/00_images_labels_and_splits.ipynb">Colab ↗</a></div></article>
+        <article><span>01</span><h3>Failure lab</h3><p>Break overlap, lesion detection, false-positive burden, and boundaries.</p><div class="card-actions"><a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/01_failure_lab.ipynb">GitHub</a><a href="https://colab.research.google.com/github/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/01_failure_lab.ipynb">Colab ↗</a></div></article>
+        <article><span>02</span><h3>Preprocessing &amp; patches</h3><p>CT windows, z-score normalization, paired augmentation, and foreground sampling.</p><div class="card-actions"><a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/02_preprocessing_and_patch_sampling.ipynb">GitHub</a><a href="https://colab.research.google.com/github/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/02_preprocessing_and_patch_sampling.ipynb">Colab ↗</a></div></article>
+        <article><span>03</span><h3>Losses &amp; U-Net</h3><p>BCE, soft Dice, Tversky, thresholds, and readable PyTorch architecture.</p><div class="card-actions"><a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/03_losses_and_unet.ipynb">GitHub</a><a href="https://colab.research.google.com/github/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/03_losses_and_unet.ipynb">Colab ↗</a></div></article>
+        <article><span>04</span><h3>Training &amp; inference</h3><p>Deterministic baseline, validation ownership, checkpoints, and sliding windows.</p><div class="card-actions"><a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/04_training_and_sliding_window.ipynb">GitHub</a><a href="https://colab.research.google.com/github/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/04_training_and_sliding_window.ipynb">Colab ↗</a></div></article>
+        <article><span>05</span><h3>Evaluation &amp; reporting</h3><p>Empty cases, subgroup analysis, threshold selection, and failure records.</p><div class="card-actions"><a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/05_evaluation_and_reporting.ipynb">GitHub</a><a href="https://colab.research.google.com/github/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/notebooks/05_evaluation_and_reporting.ipynb">Colab ↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="next-section">
+      <p class="eyebrow">RUN IT YOURSELF</p>
+      <h2>Website builds intuition.<br><em>Notebook proves it.</em></h2>
+      <p>Recreate every failure with NumPy, inspect metric implementations, then swap in Medical Segmentation Decathlon predictions.</p>
+      <div class="hero-actions">
+        <a class="button primary light" href="#notebooks">Browse six notebooks</a>
+        <a class="button ghost" href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge#readme">Read repository guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Pixels <b>to</b> Patients</span></div>
+    <p class="author-credit"><b>Erfan Nourbakhsh</b><span>University of Texas at San Antonio</span></p>
+    <p>Educational use only · No clinical claims · <a href="https://github.com/erfan-nourbakhsh/MICCAI_Educational_Challenge/blob/main/ASSISTANCE_DISCLOSURE.md">Assistance disclosure</a></p>
+    <p><a href="slides.pdf" target="_blank">Presentation slides ↗</a> · Built for MICCAI Educational Challenge 2026</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
